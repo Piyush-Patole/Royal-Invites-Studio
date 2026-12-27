@@ -28,12 +28,12 @@
 }
 *{box-sizing:border-box;margin:0;min-width:0}
 html{scroll-behavior:smooth;background:var(--bg);color:var(--cream)}
-body{font:400 16px/1.65 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+body{font:400 16px/1.65 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
 h1,h2,h3,.serif{font-family:Marcellus,Georgia,serif;font-weight:400}
 .script{font-family:"Imperial Script",cursive;font-weight:400}
 a{color:inherit}
 img{display:block;max-width:100%}
-.wrap{width:min(100% - 36px,var(--max));margin-inline:auto}
+.wrap{width:min(100% - 28px,var(--max));margin-inline:auto}
 
 /* Ornate filigree divider */
 .orn{display:block;width:156px;height:18px;margin:14px auto;color:var(--gold-soft);opacity:.9}
@@ -45,7 +45,7 @@ img{display:block;max-width:100%}
 @media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}
 
 /* Buttons */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:11px 24px;border-radius:99px;font:500 14.5px/1 "Plus Jakarta Sans",sans-serif;text-decoration:none;cursor:pointer;border:1px solid transparent;transition:transform .2s ease,filter .2s ease,background .2s ease}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:11px 24px;border-radius:99px;font:500 14.5px/1 "Plus Jakarta Sans",sans-serif;text-decoration:none;cursor:pointer;border:1px solid transparent;touch-action:manipulation;transition:transform .2s ease,filter .2s ease,background .2s ease}
 .btn:active{transform:scale(.97)}
 .btn svg{width:17px;height:17px;flex-shrink:0}
 .btn-gold{background:linear-gradient(135deg,#f0c674,#c48b2d);color:#210914;box-shadow:0 10px 28px rgba(232,185,98,.25)}
@@ -55,15 +55,49 @@ img{display:block;max-width:100%}
 .btn-sm{min-height:40px;padding:8px 18px;font-size:13.5px}
 
 /* Sticky navbar */
-.nav{position:fixed;top:0;left:0;right:0;z-index:20;padding:14px 0;background:rgba(28,8,18,.72);backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,216,148,.14)}
-.nav-in{display:flex;align-items:center;justify-content:space-between;gap:14px}
-.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
-.brand-mark{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--rani),#580b2f);border:1px solid rgba(255,216,148,.65);color:var(--gold-soft);font:400 18px/1 "Imperial Script",cursive}
-.brand-name{font:400 19px/1.1 Marcellus,Georgia,serif;color:var(--gold-soft);letter-spacing:.02em}
+.nav{position:fixed;top:0;left:0;right:0;z-index:20;padding:calc(env(safe-area-inset-top) + 12px) 0 12px;background:rgba(28,8,18,.78);backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,216,148,.14)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.brand{display:flex;align-items:center;gap:9px;text-decoration:none;min-width:0}
+.brand-mark{width:34px;height:34px;flex-shrink:0;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--rani),#580b2f);border:1px solid rgba(255,216,148,.65);color:var(--gold-soft);font:400 18px/1 "Imperial Script",cursive}
+.brand-name{font:400 clamp(15.5px,4.2vw,19px)/1.1 Marcellus,Georgia,serif;color:var(--gold-soft);letter-spacing:.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cta-short{display:none}
 .nav-links{display:none;align-items:center;gap:24px;font-size:14px;color:var(--muted)}
 .nav-links a{text-decoration:none;transition:color .2s}
 .nav-links a:hover{color:var(--gold-soft)}
 @media(min-width:860px){.nav-links{display:flex}}
+/* Floating mobile WhatsApp button */
+.fab-wa{position:fixed;right:16px;bottom:calc(env(safe-area-inset-bottom) + 16px);z-index:19;display:inline-flex;align-items:center;gap:8px;padding:12px 18px;border-radius:99px;background:linear-gradient(135deg,#f0c674,#c48b2d);color:#210914;font:600 13.5px/1 "Plus Jakarta Sans",sans-serif;text-decoration:none;box-shadow:0 10px 28px rgba(0,0,0,.45),0 0 0 1px rgba(255,232,180,.55);touch-action:manipulation}
+.fab-wa svg{width:17px;height:17px}
+@media(min-width:860px){.fab-wa{display:none}}
+/* Mobile responsive tuning */
+@media(max-width:600px){
+  .cta-full{display:none}
+  .cta-short{display:inline}
+  .nav .btn-sm{padding:8px 14px;min-height:36px;font-size:12.5px;flex-shrink:0}
+  .hero{min-height:auto;padding:96px 0 54px}
+  .hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:34px;padding-top:20px;font-size:12px}
+  .hero-stats b{font-size:21px}
+  section{padding:56px 0}
+  .sec-head{margin:0 auto 30px}
+  .demo{padding:20px 16px;gap:22px;border-radius:20px}
+  .demo-gallery{grid-template-columns:1fr 1fr;gap:10px}
+  .demo-shot:first-child{aspect-ratio:3/4}
+  .demo-stack .demo-shot{aspect-ratio:4/3}
+  .card{padding:22px 18px}
+  .plan{padding:26px 20px 22px}
+  .plan.pop{margin-top:8px}
+  summary{padding:15px 16px;font-size:16px}
+  details p{padding:0 16px 15px;font-size:14px}
+  .cta-box{padding:38px 18px;border-radius:22px}
+  footer{padding-bottom:calc(env(safe-area-inset-bottom) + 86px)}
+}
+@media(max-width:480px){
+  .hero-cta,.demo-cta{flex-direction:column}
+  .hero-cta .btn,.demo-cta .btn{width:100%}
+  .demo-gallery{grid-template-columns:1fr}
+  .demo-stack{grid-template-columns:1fr 1fr;gap:10px}
+  .demo-shot:first-child{aspect-ratio:4/3}
+}
 
 /* Hero */
 .hero{position:relative;min-height:100svh;display:flex;align-items:center;padding:110px 0 80px;overflow:hidden}
@@ -176,7 +210,7 @@ footer a:hover{color:var(--gold-soft)}
       <a href="#pricing">Packages</a>
       <a href="#faq">FAQ</a>
     </nav>
-    <a class="btn btn-gold btn-sm" id="navCta" target="_blank" rel="noopener">Enquire on WhatsApp</a>
+    <a class="btn btn-gold btn-sm" id="navCta" target="_blank" rel="noopener"><span class="cta-full">Enquire on WhatsApp</span><span class="cta-short">WhatsApp</span></a>
   </div>
 </header>
 
@@ -344,6 +378,7 @@ footer a:hover{color:var(--gold-soft)}
     <div class="foot-copy">&copy; <span id="year"></span> <span id="copyBrand">Royal Invites Studio</span>. Crafted with love for unforgettable celebrations.</div>
   </div>
 </footer>
+<a class="fab-wa" id="fabWa" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"></a>
 
 <script>
 /* ============ EDIT ONLY THIS CONFIG TO REBRAND OR UPDATE PRICING ============ */
@@ -439,6 +474,8 @@ const STUDIO = {
   $("year").textContent = new Date().getFullYear();
 
   $("navCta").href = waUrl(STUDIO.whatsappIntro);
+  $("fabWa").href = waUrl(STUDIO.whatsappIntro);
+  $("fabWa").innerHTML = `${IC_WA}WhatsApp`;
   $("heroWa").href = waUrl(STUDIO.whatsappIntro);
   $("heroWa").innerHTML = `${IC_WA}Start Your Invite`;
   $("liveDemoLink").href = STUDIO.liveDemoUrl;
