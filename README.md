@@ -78,23 +78,49 @@
 
 ```text
 Royal-Invites-Studio/
-├── index.html                  # Complete single-file landing page (HTML + CSS + JS)
-├── assets/
-│   ├── hero.jpg                # Royal velvet stationery & brass diya hero visual
-│   ├── sample-ring.jpg         # Spot the Ring vertical showcase preview
-│   ├── sample-mandap.jpg       # Couple in twilight mandap showcase preview
-│   └── sample-doors.jpg        # Royal haveli double-doors showcase preview
+├── index.html                  # App entry HTML
+├── package.json                # React 18 + Vite 6 scripts & dependencies
+├── vite.config.js              # GitHub Pages base path config
+├── public/
+│   └── assets/
+│       ├── hero.jpg            # Royal velvet stationery & brass diya hero visual
+│       ├── sample-ring.jpg     # Spot the Ring vertical showcase preview
+│       ├── sample-mandap.jpg   # Couple in twilight mandap showcase preview
+│       └── sample-doors.jpg    # Royal haveli double-doors showcase preview
+├── src/
+│   ├── main.jsx                # React root mount
+│   ├── App.jsx                 # Main page layout & theme state
+│   ├── styles.css              # Gold-foil couture & portrait-mobile CSS
+│   ├── data/
+│   │   └── studio.js           # Single config block for brand, pricing & FAQs
+│   └── components/
+│       ├── AmbientDust.jsx     # Floating golden dust canvas
+│       ├── FaqAccordion.jsx    # Smooth animated FAQ accordion
+│       ├── Hero.jsx            # Full-bleed hero & live theme mood switcher
+│       ├── Icons.jsx           # Crisp inline SVG icons & ornaments
+│       ├── Navbar.jsx          # Sticky header & scroll-progress hairline
+│       ├── QuoteBuilder.jsx    # Interactive instant quote estimator
+│       └── Showcase.jsx        # Tabbed live sample preview viewer
 ├── .github/
 │   └── workflows/
-│       └── pages.yml           # Automated GitHub Pages deployment workflow
+│       └── pages.yml           # Vite build & GitHub Pages deployment workflow
 └── README.md                   # Business overview & documentation
 ```
 
 ---
 
+## Tech Stack
+
+- **React 18** (component-driven UI, live theme state, interactive Quote Builder, Showcase tabs & FAQ accordion)
+- **JavaScript (ES Modules / JSX)**
+- **CSS3** (gold-foil typography, custom properties, responsive portrait-first layout)
+- **Vite 6** + **GitHub Actions → GitHub Pages**
+
+---
+
 ## Easy Rebranding & Configuration
 
-All business details, packages, features, and FAQs live in a single **`STUDIO` config block** inside [`index.html`](index.html):
+All business details, packages, features, and FAQs live in a single **`STUDIO` config block** inside [`src/data/studio.js`](src/data/studio.js):
 
 - `name` — Studio brand name (currently `"Royal Invites Studio"`)
 - `founder` — Founder name (currently `"Mr. Piyush Patole"`)
